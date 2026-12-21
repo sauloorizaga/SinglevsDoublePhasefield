@@ -17,6 +17,7 @@ Single and double precision are advanced side by side from the same initial data
 - **Block copolymers:** with random initial data the energies agree to eight digits up to t = 1000; with symmetric initial data round-off selects where the domains form, in either precision.
 - **Phase field crystal (CSRK2, second order):** the energies agree to five digits and the structure factors coincide over seventeen decades.
 - **Cost:** single precision halves the memory, is 1.8 to 6 times faster on an RTX PRO 6000, an H100 NVL and an L40S, and reaches 1280^3, more than two billion unknowns, where double precision runs out of memory.
+- **Showcase:** a complete crystal-formation run of the phase field crystal equation on 1280^3 points in single precision takes under four hours on a desktop GPU.
 
 ## Requirements
 - MATLAB with the Parallel Computing Toolbox and an NVIDIA GPU
@@ -31,6 +32,7 @@ Single and double precision are advanced side by side from the same initial data
 * `Timing_Single_vs_Double.m` — time per step in double and single precision, run on each GPU (Table 3)
 * `Timing_SDM_v3.m` — double, single and mixed precision: time, memory and mass (Table 4)
 * `Plot_Timing_RTXPRO_H100.m` — timing figure for the RTX PRO 6000 and the H100 NVL (Fig. 6)
+* `PFC3D_CSRK2_1280_ShowcasePanels.m` — full crystal-formation run on 1280^3 points in single precision, with the 2x2 figure and timings (Section 6.4, Fig. 9)
 
 ## Output: Cahn–Hilliard coarsening, 512^3
 Running **CH_Coarsening_Single_vs_Double.m** generates:
@@ -46,6 +48,11 @@ Running **PFC3D_CSRK2_Single_vs_Double.m** generates:
 Running **Plot_Timing_RTXPRO_H100.m** generates:
 
 <img src="Timing_RTXPRO_H100.png" width=800px>
+
+## Output: crystal formation on 1280^3 points, single precision
+Running **PFC3D_CSRK2_1280_ShowcasePanels.m** generates:
+
+<img src="PFC_N1280_single_2x2.png" width=800px>
 
 ## Usage
 ```matlab
@@ -63,6 +70,11 @@ Running **Plot_Timing_RTXPRO_H100.m** generates:
 
 % Benchmarks and capacity (run on each GPU):
 % run Timing_Single_vs_Double.m, Timing_SDM_v3.m, PFC3D_CSRK2_bench.m, PFC3D_CSRK2_Capacity.m
+
+% Showcase, N = 1280 (test first with N = 128 or 256; plot strides are set automatically).
+% About 3.6 h of simulation and 2.5 h of plotting on the RTX PRO 6000; needs about 9 GB of disk
+% for the rescue file of the final field.
+% run PFC3D_CSRK2_1280_ShowcasePanels.m
 ```
 Memory reported by the scripts is measured by MATLAB between operations; the device-level
 usage, which includes the cuFFT work space, is higher.
